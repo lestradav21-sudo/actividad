@@ -1,0 +1,53 @@
+{
+  "description": "Turing Machine for the language L = {w in {0,1}^* | w has an equal number of 0s and 1s}",
+  "states": [
+    "q_start",
+    "q_find_1",
+    "q_find_0",
+    "q_return",
+    "q_verify",
+    "q_accept",
+    "q_reject"
+  ],
+  "input_alphabet": ["0", "1"],
+  "tape_alphabet": ["0", "1", "X", "Y", "_"],
+  "initial_state": "q_start",
+  "accept_states": ["q_accept"],
+  "reject_states": ["q_reject"],
+  "blank_symbol": "_",
+  "transitions": {
+    "q_start": {
+      "0": ["q_find_1", "X", "R"],
+      "1": ["q_find_0", "Y", "R"],
+      "X": ["q_start", "X", "R"],
+      "Y": ["q_start", "Y", "R"],
+      "_": ["q_verify", "_", "L"]
+    },
+    "q_find_1": {
+      "0": ["q_find_1", "0", "R"],
+      "1": ["q_return", "Y", "L"],
+      "X": ["q_find_1", "X", "R"],
+      "Y": ["q_find_1", "Y", "R"],
+      "_": ["q_reject", "_", "N"]
+    },
+    "q_find_0": {
+      "0": ["q_return", "X", "L"],
+      "1": ["q_find_0", "1", "R"],
+      "X": ["q_find_0", "X", "R"],
+      "Y": ["q_find_0", "Y", "R"],
+      "_": ["q_reject", "_", "N"]
+    },
+    "q_return": {
+      "0": ["q_return", "0", "L"],
+      "1": ["q_return", "1", "L"],
+      "X": ["q_return", "X", "L"],
+      "Y": ["q_return", "Y", "L"],
+      "_": ["q_start", "_", "R"]
+    },
+    "q_verify": {
+      "X": ["q_verify", "X", "L"],
+      "Y": ["q_verify", "Y", "L"],
+      "_": ["q_accept", "_", "N"]
+    }
+  }
+}

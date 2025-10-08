@@ -1,0 +1,32 @@
+{
+  "description": "Turing Machine for the language L = {0^n1^n | n >= 0}",
+  "states": ["q0", "q1", "q2", "q3", "q_accept", "q_reject"],
+  "input_alphabet": ["0", "1"],
+  "tape_alphabet": ["0", "1", "X", "Y", "_"],
+  "initial_state": "q0",
+  "accept_states": ["q_accept"],
+  "reject_states": ["q_reject"],
+  "blank_symbol": "_",
+  "transitions": {
+    "q0": {
+      "0": ["q1", "X", "R"],
+      "Y": ["q3", "Y", "R"],
+      "_": ["q_accept", "_", "N"]
+    },
+    "q1": {
+      "0": ["q1", "0", "R"],
+      "1": ["q2", "Y", "L"],
+      "Y": ["q1", "Y", "R"],
+      "_": ["q_reject", "_", "N"]
+    },
+    "q2": {
+      "0": ["q2", "0", "L"],
+      "X": ["q0", "X", "R"],
+      "Y": ["q2", "Y", "L"]
+    },
+    "q3": {
+      "Y": ["q3", "Y", "R"],
+      "_": ["q_accept", "_", "N"]
+    }
+  }
+}
